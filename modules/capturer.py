@@ -14,7 +14,8 @@ def get_video_frame(video_path: str, frame_number: int = 0) -> Any:
         capture.set(cv2.CAP_PROP_CONVERT_RGB, 1)
     
     frame_total = int(capture.get(cv2.CAP_PROP_FRAME_COUNT))
-    capture.set(cv2.CAP_PROP_POS_FRAMES, min(max(frame_total - 1, 0), frame_number))
+    frame_index = min(max(frame_total - 1, 0), max(0, int(frame_number)))
+    capture.set(cv2.CAP_PROP_POS_FRAMES, frame_index)
     has_frame, frame = capture.read()
 
     if has_frame and modules.globals.color_correction:
